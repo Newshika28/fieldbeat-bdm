@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f6f1" />
+  <title>FieldBeat · Field operations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      font-family: 'DM Sans', sans-serif;
+      color: #17201c;
+      background: #f5f6f1;
+    }
+    h1, h2, h3, .display {
+      font-family: 'Manrope', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    ::selection {
+      background: #c5f36a;
+      color: #17201c;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .soft-shadow {
+      box-shadow: 0 14px 40px rgba(24, 60, 44, 0.055);
+    }
+    .bar {
+      transition: height 0.35s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f5f6f1] text-[#17201c] antialiased">
+  <section id="login-screen" class="flex min-h-screen items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="mb-7 flex items-center justify-center gap-3">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-[#183c2c] text-[#9bcf47]"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5 9 12l3 3 7-8"/><path d="M15 7h4v4"/></svg></span>
+        <span><span class="display block text-xl font-extrabold tracking-tight text-[#183c2c]">fieldbeat<span class="text-[#72a92f]">.</span></span><span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#7f8a82]">Field operations</span></span>
+      </div>
+      <article class="rounded-[28px] border border-[#e4e8de] bg-white p-6 soft-shadow sm:p-8">
+        <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[0.15em] text-[#738076]">Welcome back</p><h1 class="display mt-2 text-2xl font-extrabold tracking-tight text-[#183c2c]">Sign in to FieldBeat</h1><p class="mt-1 text-sm text-[#78837a]">Your territory and field activity, in one place.</p></div>
+        <form id="login-form" class="space-y-4">
+          <label class="block"><span class="mb-1.5 block text-xs font-bold text-[#59665d]">Username</span><input id="login-username" name="username" autocomplete="username" required class="min-h-[48px] w-full rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-4 text-sm outline-none transition focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25" placeholder="Enter your username"></label>
+          <label class="block"><span class="mb-1.5 block text-xs font-bold text-[#59665d]">Password</span><input id="login-password" name="password" type="password" autocomplete="current-password" required class="min-h-[48px] w-full rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-4 text-sm outline-none transition focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25" placeholder="Enter your password"></label>
+          <div id="login-error" role="alert" class="hidden rounded-xl border border-[#efd0c8] bg-[#fff3ef] px-3.5 py-3 text-sm font-semibold text-[#994630]"></div>
+          <button id="login-submit" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#183c2c] px-5 text-sm font-bold text-white transition hover:bg-[#23523d] disabled:opacity-50" type="submit">Sign in <span class="ml-2 text-[#b9e574]">→</span></button>
+        </form>
+        <!-- <p class="mt-4 text-center text-[11px] text-[#89938b]">Demo: manager / manager123 · BDM001 / bdm123</p> -->
+      </article>
+      <p class="mt-5 text-center text-[11px] text-[#929b93]">FieldBeat · Field operations</p>
+    </div>
+  </section>
+  <div id="app-shell" class="hidden" hidden>
+  <div class="min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-[#e4e8de] bg-[#f5f6f1]/92 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#" class="flex items-center gap-3 focus:outline-none" aria-label="FieldBeat home">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-[#183c2c] text-[#9bcf47] shadow-sm">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 17.5 9 12l3 3 7-8" />
+              <path d="M15 7h4v4" />
+            </svg>
+          </span>
+          <span>
+            <span class="display block text-[15px] font-extrabold tracking-tight text-[#183c2c]">fieldbeat<span class="text-[#72a92f]">.</span></span>
+            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#7f8a82]">Field operations</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <span class="hidden text-xs font-semibold text-[#7d887f] sm:inline">Tamil Nadu · Apple channel</span>
+          <span id="today" class="hidden rounded-full border border-[#e0e5da] bg-white px-3 py-1.5 text-xs font-semibold text-[#4c5a50] sm:inline"></span>
+          <div class="max-w-[105px] text-right sm:max-w-none"><p id="user-name" class="truncate text-[10px] font-bold text-[#183c2c] sm:text-xs"></p><span id="user-role" class="mt-0.5 inline-flex rounded-full bg-[#e8f1df] px-2 py-0.5 text-[9px] font-extrabold text-[#496b32] sm:text-[10px]"></span></div>
+          <button id="sign-out" type="button" class="min-h-[40px] rounded-xl border border-[#dfe4da] bg-white px-3 text-xs font-bold text-[#546258] transition hover:bg-[#f1f6e8]">Sign out</button>
+        </div>
+      </div>
+      <nav id="workspace-tabs" class="hidden mx-auto max-w-7xl gap-2 px-4 sm:px-6 lg:px-8" aria-label="Workspace views" hidden>
+        <button id="tab-bdm" type="button" onclick="showTab('bdm')" class="tab-button relative min-h-[44px] px-4 py-2.5 text-sm font-bold text-[#183c2c] transition">
+          BDM workspace
+          <span class="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-[#9bcf47]"></span>
+        </button>
+        <button id="tab-manager" type="button" onclick="showTab('manager')" class="tab-button relative min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#838d85] transition hover:text-[#183c2c]">
+          Manager view
+          <span class="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-transparent"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <!-- BDM WORKSPACE -->
+      <section id="bdm-view">
+        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#66756b]">
+              <span class="h-2 w-2 rounded-full bg-[#9bcf47]"></span>
+              Field day · Priority route
+            </div>
+            <h1 class="display text-3xl font-extrabold tracking-tight text-[#183c2c] sm:text-[38px]">Today's beat<span class="text-[#82b63e]">.</span></h1>
+            <p class="mt-1 text-sm text-[#6f7b72]">A focused beat, one useful counter conversation at a time.</p>
+          </div>
+          <label class="flex min-h-[48px] items-center gap-3 rounded-2xl border border-[#e0e5da] bg-white px-4 py-2 soft-shadow">
+            <span class="shrink-0 text-[10px] font-bold uppercase tracking-[0.15em] text-[#838d85]">Territory</span>
+            <select id="bdm-select" class="min-w-[170px] max-w-[230px] bg-transparent text-sm font-bold text-[#183c2c] outline-none" aria-label="Select BDM">
+              <option value="">Loading BDMs…</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.45fr)]">
+          <!-- LEFT COLUMN: SUMMARY + PRIORITY BEAT -->
+          <aside class="space-y-4">
+            <div class="rounded-[24px] bg-[#183c2c] p-5 text-white soft-shadow sm:p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-[#bfd2c2]">Assigned territory</p>
+                  <h2 id="route-name" class="display mt-1 truncate text-2xl font-extrabold">Loading…</h2>
+                </div>
+                <span id="outlet-count" class="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[#d4f58e]">— outlets</span>
+              </div>
+              <div class="mt-5 grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#aac0ae]">Quiet</p>
+                  <p id="quiet-count" class="display mt-1 text-xl font-extrabold">—</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#aac0ae]">Never billed</p>
+                  <p id="never-count" class="display mt-1 text-xl font-extrabold">—</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#aac0ae]">Beat stops</p>
+                  <p id="beat-count" class="display mt-1 text-xl font-extrabold">—</p>
+                </div>
+              </div>
+              <p class="mt-4 text-xs leading-relaxed text-[#c2d3c5]">Ranked by priority score, then 6-month value. Always confirm the exact storefront when shops share a wall.</p>
+            </div>
+
+            <div class="overflow-hidden rounded-[24px] border border-[#e4e8de] bg-white soft-shadow">
+              <div class="flex items-center justify-between border-b border-[#eef1ea] px-5 py-4">
+                <div>
+                  <h2 class="display text-base font-extrabold text-[#183c2c]">Priority beat</h2>
+                  <p class="mt-0.5 text-xs text-[#7f8a82]">Your highest-value conversations first</p>
+                </div>
+                <span class="grid h-8 w-8 place-items-center rounded-xl bg-[#f0f5e7] text-sm font-bold text-[#527a2d]">↗</span>
+              </div>
+              <div id="beat-list" class="max-h-[58vh] overflow-y-auto scrollbar-hide divide-y divide-[#f0f2ec]">
+                <div class="p-6 text-center text-sm text-[#7f8a82]">Loading priority beat…</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT COLUMN: SHOP BRIEF + SHARED WALL + VISIT FORM -->
+          <section class="min-w-0 space-y-4">
+            <div id="empty-brief" class="grid min-h-[380px] place-items-center rounded-[24px] border border-dashed border-[#d4dbd0] bg-white/70 p-8 text-center">
+              <div>
+                <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#eaf2df] text-2xl text-[#31593c]">⌖</span>
+                <h2 class="display mt-4 text-xl font-extrabold text-[#183c2c]">Select a shop from your beat</h2>
+                <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#717e74]">Review the 3-second brief, confirm the storefront if outlets share a wall, and log the conversation in under a minute.</p>
+              </div>
+            </div>
+
+            <div id="shop-content" class="hidden space-y-4">
+              <!-- 3-SECOND SHOP BRIEF -->
+              <article class="overflow-hidden rounded-[24px] border border-[#e4e8de] bg-white soft-shadow">
+                <div class="p-5 sm:p-6">
+                  <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="min-w-0 flex-1">
+                      <div class="mb-2 flex flex-wrap items-center gap-2">
+                        <span id="shop-status" class="rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider"></span>
+                        <span id="shop-code" class="rounded-md bg-[#f2f4ee] px-2 py-0.5 text-xs font-bold text-[#5e6a61]"></span>
+                        <span id="shop-reason" class="rounded-full bg-[#f4f7ef] px-2.5 py-1 text-[10px] font-bold text-[#4e732e]"></span>
+                      </div>
+                      <h2 id="shop-name" class="display text-2xl font-extrabold tracking-tight text-[#183c2c] sm:text-[28px]"></h2>
+                      <p id="shop-meta" class="mt-1.5 text-sm text-[#637067]"></p>
+                      <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-[#5b685f]">
+                        <span id="shop-owner"></span>
+                        <span id="shop-phone"></span>
+                        <span id="shop-credit"></span>
+                      </div>
+                    </div>
+                    <div class="shrink-0 rounded-2xl bg-[#f1f6e8] px-4 py-3 text-right">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-[#6e8260]">Priority</p>
+                      <p id="shop-priority" class="display text-2xl font-extrabold text-[#183c2c]">—</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <div class="rounded-2xl bg-[#f6f8f4] p-3.5">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-[#7e8980]">6-month value</p>
+                      <p id="shop-value" class="display mt-1 text-sm font-extrabold text-[#183c2c]">—</p>
+                    </div>
+                    <div class="rounded-2xl bg-[#f6f8f4] p-3.5">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-[#7e8980]">Latest billing</p>
+                      <p id="shop-latest" class="display mt-1 text-sm font-extrabold text-[#183c2c]">—</p>
+                    </div>
+                    <div class="rounded-2xl bg-[#f6f8f4] p-3.5">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-[#7e8980]">Active months</p>
+                      <p id="shop-active" class="display mt-1 text-sm font-extrabold text-[#183c2c]">—</p>
+                    </div>
+                    <div class="rounded-2xl bg-[#f6f8f4] p-3.5">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-[#7e8980]">Last visit</p>
+                      <p id="shop-lastvisit" class="display mt-1 text-sm font-extrabold text-[#183c2c]">—</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-6">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-bold text-[#526056]">Billing trend · last 6 months</p>
+                      <p id="trend-total" class="text-xs font-semibold text-[#7d887f]"></p>
+                    </div>
+                    <div id="billing-bars" class="mt-3 flex h-[104px] items-end gap-2 border-b border-[#e8ece3] pb-1.5"></div>
+                  </div>
+
+                  <div id="recent-visits" class="mt-5 hidden border-t border-[#eef1ea] pt-4"></div>
+                </div>
+              </article>
+
+              <!-- SHARED-WALL CONFIRMATION CARD -->
+              <article id="cluster-card" class="hidden rounded-[24px] border border-[#ebd08b] bg-[#fffaf0] p-5 sm:p-6">
+                <div class="flex items-start gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f6e3aa] text-sm font-extrabold text-[#7d5c14]">!</span>
+                  <div>
+                    <h3 class="display text-base font-extrabold text-[#473917]">Confirm the exact storefront</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-[#7c6d48]">Multiple outlets share this physical location. Select the exact shop you visited before saving. This is a manual storefront confirmation, not GPS verification.</p>
+                  </div>
+                </div>
+                <div id="cluster-peers" class="mt-4 grid gap-2.5 sm:grid-cols-2"></div>
+              </article>
+
+              <!-- VISIT LOG FORM -->
+              <article class="rounded-[24px] border border-[#e4e8de] bg-white p-5 soft-shadow sm:p-6">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2.5">
+                      <span class="grid h-7 w-7 place-items-center rounded-lg bg-[#e9f2dc] text-xs font-extrabold text-[#486e2a]">01</span>
+                      <h3 class="display text-lg font-extrabold text-[#183c2c]">Log this visit</h3>
+                    </div>
+                    <p class="mt-1 text-xs text-[#7d887f]">Quick, structured capture tailored to this outlet type.</p>
+                  </div>
+                  <span class="rounded-full bg-[#f2f5ee] px-3 py-1 text-[11px] font-bold text-[#617065]">Under 1 min</span>
+                </div>
+
+                <form id="visit-form" class="mt-5 space-y-5">
+                  <div>
+                    <div class="mb-3 flex items-end justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-bold text-[#183c2c]">Shop conversation checklist</p>
+                        <p id="checklist-type" class="mt-0.5 text-xs text-[#7d887f]"></p>
+                      </div>
+                      <span id="check-progress" class="rounded-full bg-[#f0f5e7] px-2.5 py-1 text-xs font-extrabold text-[#4c752b]">0 / 0</span>
+                    </div>
+                    <div id="checklist" class="space-y-2"></div>
+                  </div>
+
+                  <div class="grid gap-3.5 sm:grid-cols-3">
+                    <label class="block">
+                      <span class="mb-1.5 block text-xs font-bold text-[#59665d]">Purpose</span>
+                      <select id="visit-purpose" class="min-h-[44px] w-full rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-3 py-2 text-sm font-medium text-[#183c2c] outline-none transition focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25">
+                        <option value="Routine visit">Routine visit</option>
+                        <option value="Order discussion">Order discussion</option>
+                        <option value="Collection follow-up">Collection follow-up</option>
+                        <option value="Issue resolution">Issue resolution</option>
+                        <option value="New launch / demo">New launch / demo</option>
+                      </select>
+                    </label>
+                    <label class="block">
+                      <span class="mb-1.5 block text-xs font-bold text-[#59665d]">Duration</span>
+                      <select id="visit-duration" class="min-h-[44px] w-full rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-3 py-2 text-sm font-medium text-[#183c2c] outline-none transition focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25">
+                        <option value="10">10 minutes</option>
+                        <option value="15" selected>15 minutes</option>
+                        <option value="20">20 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                      </select>
+                    </label>
+                    <label class="block">
+                      <span class="mb-1.5 block text-xs font-bold text-[#59665d]">Outcome</span>
+                      <select id="visit-outcome" class="min-h-[44px] w-full rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-3 py-2 text-sm font-medium text-[#183c2c] outline-none transition focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25">
+                        <option value="Completed">Completed</option>
+                        <option value="Order Placed">Order Placed</option>
+                        <option value="Follow-up Needed">Follow-up Needed</option>
+                        <option value="Owner Unavailable">Owner Unavailable</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="block">
+                    <span class="mb-1.5 block text-xs font-bold text-[#59665d]">Agreed action / remarks <span class="font-normal text-[#8e9890]">· optional</span></span>
+                    <textarea id="visit-remarks" rows="2" placeholder="e.g. Owner agreed to confirm next iPhone 16 allocation after Friday stock count" class="w-full resize-y rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#183c2c] outline-none transition placeholder:text-[#a2aba4] focus:border-[#9bcf47] focus:ring-2 focus:ring-[#9bcf47]/25"></textarea>
+                  </label>
+
+                  <div class="flex flex-col-reverse gap-3 border-t border-[#eef1ea] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="max-w-sm text-[11px] leading-relaxed text-[#7f8a82]">Check-in timestamp is captured automatically on submit. Rapid-fire or unconfirmed shared-wall logs are flagged for review.</p>
+                    <button id="submit-visit" type="submit" class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#183c2c] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#23523d] disabled:cursor-not-allowed disabled:opacity-40">
+                      Save visit <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+
+                  <div id="form-message" role="status" class="hidden rounded-xl px-4 py-3 text-sm font-semibold"></div>
+                </form>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- MANAGER VIEW -->
+      <section id="manager-view" class="hidden">
+        <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <div class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#66756b]">
+              <span class="h-2 w-2 rounded-full bg-[#9bcf47]"></span>
+              Territory pulse
+            </div>
+            <h1 class="display text-3xl font-extrabold tracking-tight text-[#183c2c] sm:text-[38px]">Manager overview<span class="text-[#82b63e]">.</span></h1>
+            <p class="mt-1 text-sm text-[#6f7b72]">Outlet health, quiet recovery opportunities, and visit trust signals.</p>
+          </div>
+          <button type="button" onclick="loadManager()" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#dfe4da] bg-white px-4 py-2 text-xs font-bold text-[#183c2c] transition hover:bg-[#f1f6e8]">
+            ↻ Refresh data
+          </button>
+        </div>
+
+        <div id="manager-error" class="mb-4 hidden rounded-2xl border border-[#efd0c8] bg-[#fff3ef] p-4 text-sm font-medium text-[#994630]"></div>
+
+        <div id="manager-metrics" class="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+        <div class="mt-5 grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
+          <article class="rounded-[24px] border border-[#e4e8de] bg-white p-5 soft-shadow sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="display text-lg font-extrabold text-[#183c2c]">Territory status</h2>
+                <p class="mt-1 text-xs text-[#7d887f]">Outlet count, share, and 6-month billing value by status</p>
+              </div>
+              <span class="rounded-full bg-[#f0f5e7] px-3 py-1 text-[11px] font-bold text-[#4e752c]">Outlet health</span>
+            </div>
+            <div id="status-bars" class="mt-6 space-y-5">
+              <p class="text-sm text-[#7f8a82]">Loading status breakdown…</p>
+            </div>
+          </article>
+
+          <article class="rounded-[24px] border border-[#e4e8de] bg-white p-5 soft-shadow sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="display text-lg font-extrabold text-[#183c2c]">Visit trust by BDM</h2>
+                <p class="mt-1 text-xs text-[#7d887f]">Flagged visits across each BDM's logged history</p>
+              </div>
+              <span class="text-[11px] font-semibold text-[#7f8a82]">Review cues</span>
+            </div>
+            <div id="bdm-trust" class="mt-4 max-h-[380px] overflow-y-auto scrollbar-hide divide-y divide-[#eef1ea]">
+              <p class="py-4 text-sm text-[#7f8a82]">Loading BDM trust stats…</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-5 grid gap-5 xl:grid-cols-[0.92fr_1.08fr]">
+          <article class="rounded-[24px] border border-[#e4e8de] bg-white p-5 soft-shadow sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="display text-lg font-extrabold text-[#183c2c]">Quiet outlet recovery</h2>
+                <p class="mt-1 text-xs text-[#7d887f]">Top 10 quiet outlets ranked by 6-month billing value</p>
+              </div>
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#fff3d8] text-sm font-bold text-[#9c6f1b]">↗</span>
+            </div>
+            <div id="quiet-table" class="mt-4 divide-y divide-[#eef1ea]">
+              <p class="py-4 text-sm text-[#7f8a82]">Loading quiet recovery list…</p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-[24px] border border-[#e4e8de] bg-white soft-shadow">
+            <div class="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+              <div>
+                <h2 class="display text-lg font-extrabold text-[#183c2c]">Flagged visits</h2>
+                <p class="mt-1 text-xs text-[#7d887f]">Showing up to 30 most recent flagged records.</p>
+              </div>
+              <select id="flag-filter" class="min-h-[40px] rounded-xl border border-[#dfe4da] bg-[#fbfcfa] px-3 py-1.5 text-xs font-bold text-[#183c2c] outline-none focus:border-[#9bcf47]">
+                <option value="">All flags</option>
+                <option value="rapid_fire">rapid_fire</option>
+                <option value="shared_cluster_unverified">shared_cluster_unverified</option>
+                <option value="missing_duration">missing_duration</option>
+                <option value="missing_purpose">missing_purpose</option>
+                <option value="missing_check_in">missing_check_in</option>
+              </select>
+            </div>
+            <div id="anomaly-list" class="mt-4 max-h-[540px] overflow-y-auto scrollbar-hide divide-y divide-[#eef1ea]">
+              <div class="px-5 py-6 text-sm text-[#7f8a82]">Loading flagged visits…</div>
+            </div>
+          </article>
+        </div>
+
+        <article class="mt-5 rounded-[24px] border border-[#e4e8de] bg-white p-5 soft-shadow sm:p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div><h2 class="display text-lg font-extrabold text-[#183c2c]">Follow-up queue</h2><p class="mt-1 text-xs text-[#7d887f]">Visits recorded as follow-up needed, owner unavailable, or issue resolution.</p></div>
+            <span class="rounded-full bg-[#fff0d4] px-3 py-1 text-[11px] font-bold text-[#8f6012]">Action items</span>
+          </div>
+          <div id="follow-up-list" class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3"><p class="text-sm text-[#7f8a82]">Loading follow-ups…</p></div>
+        </article>
+      </section>
+
+      <footer class="mt-10 border-t border-[#e4e8de] py-5 text-center text-xs font-medium text-[#8b958d]">
+        FieldBeat · Built for honest field conversations
+      </footer>
+    </main>
+  </div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (val) => String(val ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+    const money = (n) => new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(Number(n) || 0);
+    const shortMoney = (n) => {
+      const num = Number(n) || 0;
+      if (num >= 1e7) return `₹${(num / 1e7).toFixed(2)}Cr`;
+      if (num >= 1e5) return `₹${(num / 1e5).toFixed(1)}L`;
+      return money(num);
+    };
+    const formatFlagLabel = (f) => String(f || '').replaceAll('_', ' ');
+
+    let bdms = [];
+    let beat = [];
+    let selectedOutlet = null;
+    let brief = null;
+    let clusterChoice = '';
+    let authToken = localStorage.getItem('fb_token');
+    let currentUser = null;
+
+    $('#today').textContent = new Intl.DateTimeFormat('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    }).format(new Date());
+
+    function statusStyle(status) {
+      if (status === 'Active') return 'bg-[#e7f3dc] text-[#3d6b24]';
+      if (status === 'Quiet') return 'bg-[#fff0d4] text-[#8f6012]';
+      return 'bg-[#f2e6e3] text-[#875348]';
+    }
+
+    function statusDot(status) {
+      if (status === 'Active') return 'bg-[#86bd3e]';
+      if (status === 'Quiet') return 'bg-[#e0a635]';
+      return 'bg-[#c48375]';
+    }
+
+    function showTab(name) {
+      if (!currentUser) return;
+      const isManager = currentUser.role === 'manager';
+      $('#bdm-view').classList.toggle('hidden', isManager);
+      $('#manager-view').classList.toggle('hidden', !isManager);
+    }
+
+    async function api(path) {
+      const res = await apiFetch(path);
+      if (!res.ok) {
+        let detail = `Request failed (${res.status})`;
+        try {
+          const data = await res.json();
+          if (data?.detail) detail = data.detail;
+        } catch {}
+        throw new Error(detail);
+      }
+      return res.json();
+    }
+
+    async function apiFetch(path, options = {}) {
+      const loginRequest = path === '/api/auth/login';
+      const headers = new Headers(options.headers || {});
+      headers.set('Authorization', `Bearer ${authToken || localStorage.getItem('fb_token') || ''}`);
+      const res = await fetch(path, { ...options, headers });
+      if (res.status === 401) {
+        localStorage.removeItem('fb_token');
+        authToken = null;
+        currentUser = null;
+        if (!loginRequest) showLogin('Your session has expired. Please sign in again.');
+      }
+      return res;
+    }
+
+    async function initWorkspace(user) {
+      if (user?.role !== 'bdm' && user?.role !== 'manager') {
+        localStorage.removeItem('fb_token');
+        authToken = null;
+        showLogin('This account does not have an authorized workspace.');
+        return;
+      }
+      try {
+        currentUser = user;
+        $('#login-screen').hidden = true;
+        $('#login-screen').classList.add('hidden');
+        $('#app-shell').hidden = false;
+        $('#app-shell').classList.remove('hidden');
+        $('#user-name').textContent = user.display_name || user.username;
+        $('#user-role').textContent = user.role === 'bdm' ? 'BDM' : 'Manager';
+        $('#workspace-tabs').classList.add('hidden');
+        $('#workspace-tabs').hidden = true;
+        $('#bdm-view').classList.toggle('hidden', user.role !== 'bdm');
+        $('#bdm-view').hidden = user.role !== 'bdm';
+        $('#manager-view').classList.toggle('hidden', user.role !== 'manager');
+        $('#manager-view').hidden = user.role !== 'manager';
+        if (user.role === 'manager') {
+          await loadManager();
+          return;
+        }
+        bdms = await api('/api/bdms');
+        if (!bdms.length) throw new Error('No BDMs found in database.');
+        $('#bdm-select').innerHTML = bdms.map((b) =>
+          `<option value="${esc(b.bdm_code)}">${esc(b.name)} · ${esc(b.territory)}</option>`
+        ).join('');
+        if (user.role === 'bdm') {
+          const assigned = bdms.find((b) => b.bdm_code === user.bdm_code);
+          if (!assigned) throw new Error(`No territory found for ${user.bdm_code || user.username}.`);
+          $('#bdm-select').value = assigned.bdm_code;
+          $('#bdm-select').disabled = true;
+        } else {
+          $('#bdm-select').disabled = false;
+        }
+        $('#bdm-select').onchange = () => {
+          selectedOutlet = null;
+          brief = null;
+          clusterChoice = '';
+          $('#empty-brief').classList.remove('hidden');
+          $('#shop-content').classList.add('hidden');
+          loadBeat();
+        };
+        await loadBeat();
+      } catch (err) {
+        $('#beat-list').innerHTML = `<div class="p-6 text-sm text-[#994630]">${esc(err.message)}</div>`;
+      }
+    }
+
+    function showLogin(message = '') {
+      currentUser = null;
+      $('#app-shell').classList.add('hidden');
+      $('#app-shell').hidden = true;
+      $('#login-screen').hidden = false;
+      $('#login-screen').classList.remove('hidden');
+      $('#login-error').textContent = message;
+      $('#login-error').classList.toggle('hidden', !message);
+      $('#login-password').value = '';
+      $('#login-username').focus();
+    }
+
+    async function authenticate() {
+      authToken = localStorage.getItem('fb_token');
+      if (!authToken) return showLogin();
+      try {
+        const user = await api('/api/auth/me');
+        await initWorkspace(user);
+      } catch {
+        localStorage.removeItem('fb_token');
+        authToken = null;
+        showLogin();
+      }
+    }
+
+    $('#login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = $('#login-submit');
+      const error = $('#login-error');
+      error.classList.add('hidden');
+      button.disabled = true;
+      button.textContent = 'Signing in…';
+      try {
+        const response = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: $('#login-username').value.trim(), password: $('#login-password').value }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Sign in failed. Check your username and password.');
+        if (typeof data.token !== 'string' || !data.token) throw new Error('Login response did not include a valid token.');
+        authToken = data.token;
+        localStorage.setItem('fb_token', authToken);
+        const user = await api('/api/auth/me');
+        await initWorkspace(user);
+      } catch (err) {
+        error.textContent = err.message;
+        error.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Sign in <span class="ml-2 text-[#b9e574]">→</span>';
+      }
+    });
+
+    $('#sign-out').addEventListener('click', async () => {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch {
+        // Clear the local session even if the network is unavailable.
+      } finally {
+        localStorage.removeItem('fb_token');
+        authToken = null;
+        showLogin();
+      }
+    });
+
+    async function loadBeat() {
+      const code = $('#bdm-select').value;
+      const bdm = bdms.find((x) => x.bdm_code === code);
+      $('#route-name').textContent = bdm?.territory || 'Territory';
+      $('#outlet-count').textContent = `${bdm?.total_outlets ?? 0} outlets`;
+      $('#quiet-count').textContent = bdm?.quiet_outlets ?? 0;
+      $('#never-count').textContent = bdm?.never_billed_outlets ?? 0;
+      $('#beat-count').textContent = '…';
+      $('#beat-list').innerHTML = '<div class="p-6 text-center text-sm text-[#7f8a82]">Refreshing beat…</div>';
+
+      try {
+        beat = await api(`/api/bdms/${encodeURIComponent(code)}/beat?limit=60`);
+        $('#beat-count').textContent = beat.length;
+        renderBeat();
+      } catch (err) {
+        $('#beat-list').innerHTML = `<div class="p-6 text-sm text-[#994630]">${esc(err.message)}</div>`;
+      }
+    }
+
+    function renderBeat() {
+      if (!beat.length) {
+        $('#beat-list').innerHTML = '<div class="p-6 text-center text-sm text-[#7f8a82]">No outlets assigned to this territory.</div>';
+        return;
+      }
+
+      $('#beat-list').innerHTML = beat.map((o, idx) => {
+        const isSelected = selectedOutlet === o.outlet_code;
+        return `
+          <button type="button" data-outlet-code="${esc(o.outlet_code)}"
+            class="group flex min-h-[76px] w-full items-start gap-3 px-4 py-3.5 text-left transition hover:bg-[#f7faf3] ${isSelected ? 'bg-[#eff5e6]' : ''}">
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold ${idx < 3 ? 'bg-[#e3efd2] text-[#456d26]' : 'bg-[#f1f3ee] text-[#788279]'}">
+              ${String(idx + 1).padStart(2, '0')}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center gap-2">
+                <span class="truncate text-sm font-bold text-[#183c2c]">${esc(o.outlet_name)}</span>
+                <span class="h-2 w-2 shrink-0 rounded-full ${statusDot(o.status_flag)}"></span>
+              </span>
+              <span class="mt-0.5 block truncate text-[11px] text-[#77837a]">
+                ${esc(o.town)} · ${esc(o.outlet_type)} · ${esc(o.outlet_code)}
+              </span>
+              <span class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                <span class="text-[#35463b]">${esc(shortMoney(o.total_value_6m))}</span>
+                <span class="rounded-md px-1.5 py-0.5 font-bold ${statusStyle(o.status_flag)}">${esc(o.status_flag)}</span>
+                ${o.priority_reason ? `<span class="truncate text-[#6d7b70]">· ${esc(o.priority_reason)}</span>` : ''}
+              </span>
+            </span>
+            <span class="pt-1 text-base text-[#9ba59c] transition group-hover:translate-x-0.5 group-hover:text-[#4e7a2b]">›</span>
+          </button>
+        `;
+      }).join('');
+      $('#beat-list').querySelectorAll('[data-outlet-code]').forEach((button) => {
+        button.addEventListener('click', () => openOutlet(button.dataset.outletCode));
+      });
+    }
+
+    async function openOutlet(code) {
+      selectedOutlet = code;
+      clusterChoice = '';
+      renderBeat();
+      $('#empty-brief').classList.add('hidden');
+      $('#shop-content').classList.remove('hidden');
+      $('#form-message').classList.add('hidden');
+      $('#shop-name').textContent = 'Loading shop brief…';
+
+      try {
+        brief = await api(`/api/outlets/${encodeURIComponent(code)}`);
+        renderBrief();
+      } catch (err) {
+        $('#shop-name').textContent = err.message;
+      }
+    }
+
+    function renderBrief() {
+      const o = brief.outlet;
+      $('#shop-name').textContent = o.outlet_name;
+      $('#shop-code').textContent = o.outlet_code;
+      $('#shop-status').textContent = o.status_flag;
+      $('#shop-status').className = `rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${statusStyle(o.status_flag)}`;
+
+      const reasonEl = $('#shop-reason');
+      if (o.priority_reason) {
+        reasonEl.textContent = o.priority_reason;
+        reasonEl.classList.remove('hidden');
+      } else {
+        reasonEl.classList.add('hidden');
+      }
+
+      $('#shop-meta').textContent = [o.town, o.outlet_type].filter(Boolean).join(' · ');
+      $('#shop-owner').textContent = `Owner: ${o.owner_name || 'Unknown'}`;
+      $('#shop-phone').textContent = `Phone: ${o.phone || 'Not listed'}`;
+      $('#shop-credit').textContent = Number(o.credit_days) > 0 ? `Credit: ${o.credit_days} days` : 'Terms: COD';
+
+      $('#shop-priority').textContent = Number(o.priority_score || 0).toFixed(0);
+      $('#shop-value').textContent = money(o.total_value_6m);
+      $('#shop-latest').textContent = money(o.latest_month_value);
+      $('#shop-active').textContent = `${o.active_months || 0} / 6`;
+      // Populate from recent_visits (NOT brief.outlet.last_visit_date)
+      $('#shop-lastvisit').textContent = brief.recent_visits?.[0]?.visit_date || 'No visit logged';
+
+      const history = brief.billing_history || [];
+      const maxVal = Math.max(...history.map((x) => Number(x.value) || 0), 1);
+      const totalVal = history.reduce((sum, x) => sum + (Number(x.value) || 0), 0);
+      $('#trend-total').textContent = totalVal ? `${shortMoney(totalVal)} total` : 'No billing recorded';
+
+      if (history.length) {
+        $('#billing-bars').innerHTML = history.map((x) => {
+          const val = Number(x.value) || 0;
+          const heightPx = Math.max(6, Math.round((val / maxVal) * 72));
+          const label = String(x.month || '').slice(-5);
+          return `
+            <div class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5" title="${esc(x.month)} · ${esc(money(val))}">
+              <div class="bar w-full max-w-[52px] rounded-t-lg ${val > 0 ? 'bg-[#9bcf47]' : 'bg-[#e6ebe1]'}" style="height:${heightPx}px"></div>
+              <span class="truncate text-[10px] font-semibold text-[#7f8a82]">${esc(label)}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        $('#billing-bars').innerHTML = '<p class="w-full pb-4 text-center text-xs text-[#7f8a82]">No billing history available for this outlet.</p>';
+      }
+
+      renderRecentVisits(brief.recent_visits || []);
+      renderChecklist(brief.checklist || []);
+      renderCluster(brief.cluster_peers || [], o);
+      updateSubmitState();
+    }
+
+    function renderRecentVisits(visits) {
+      const box = $('#recent-visits');
+      if (!visits.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="mb-2.5 flex items-center justify-between gap-2">
+          <p class="text-xs font-bold text-[#526056]">Recent visit records</p>
+          <span class="text-[10px] font-semibold text-[#8c968e]">Latest 3</span>
+        </div>
+        <div class="space-y-2">
+          ${visits.slice(0, 3).map((v) => `
+            <div class="flex items-start justify-between gap-3 rounded-xl bg-[#f7f9f5] px-3.5 py-2.5 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-[#183c2c]">${esc(v.purpose || 'Visit')} <span class="font-medium text-[#7e8980]">· ${esc(v.duration_mins ? v.duration_mins + ' min' : 'no duration')}</span></p>
+                <p class="mt-0.5 truncate text-[#66736a]">${esc(v.remarks || 'No remarks recorded')}</p>
+              </div>
+              <span class="shrink-0 font-semibold text-[#7d887f]">${esc(v.visit_date || '')}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderChecklist(items) {
+      const list = items.slice(0, 5);
+      $('#checklist-type').textContent = `${brief.outlet.outlet_type} · max 5 items`;
+      $('#checklist').innerHTML = list.map((item) => `
+        <label class="flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border border-[#e6ebe0] bg-[#fbfcfa] px-3.5 py-2.5 transition hover:border-[#c6db9f] has-[:checked]:border-[#9bcf47] has-[:checked]:bg-[#f2f7e8]">
+          <input type="checkbox" value="${esc(item)}" onchange="updateProgress()" class="check-item h-4 w-4 shrink-0 accent-[#183c2c]" />
+          <span class="text-sm font-medium leading-snug text-[#2c3a31]">${esc(item)}</span>
+        </label>
+      `).join('');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const boxes = [...document.querySelectorAll('.check-item')];
+      const checked = boxes.filter((b) => b.checked).length;
+      $('#check-progress').textContent = `${checked} / ${boxes.length}`;
+    }
+
+    function renderCluster(peers, current) {
+      const card = $('#cluster-card');
+      if (!current.shared_cluster_id || peers.length < 2) {
+        card.classList.add('hidden');
+        clusterChoice = current.outlet_code;
+        return;
+      }
+
+      card.classList.remove('hidden');
+      $('#cluster-peers').innerHTML = peers.map((p) => {
+        const isChecked = clusterChoice === p.outlet_code;
+        return `
+          <label class="flex min-h-[60px] cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${isChecked ? 'border-[#c89c2e] bg-white shadow-sm' : 'border-[#ecdca9] bg-white/70 hover:bg-white'}">
+            <input type="radio" name="cluster-choice" value="${esc(p.outlet_code)}" ${isChecked ? 'checked' : ''} onchange="confirmPeer(this.value)" class="mt-1 h-4 w-4 shrink-0 accent-[#8a6511]" />
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-bold text-[#3f3112]">${esc(p.outlet_name)}</span>
+              <span class="mt-0.5 block truncate text-[11px] text-[#7a6941]">${esc(p.outlet_code)} · ${esc(p.owner_name || 'Owner unlisted')} · ${esc(p.outlet_type)}</span>
+              <span class="mt-1 block text-[10px] font-semibold text-[#8c7b53]">${esc(p.status_flag)} · latest ${esc(money(p.latest_month_value))}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    async function confirmPeer(code) {
+      clusterChoice = code;
+      if (code !== selectedOutlet) {
+        selectedOutlet = code;
+        renderBeat();
+        try {
+          brief = await api(`/api/outlets/${encodeURIComponent(code)}`);
+          renderBrief();
+        } catch (err) {
+          $('#shop-name').textContent = err.message;
+          return;
+        }
+      } else {
+        renderCluster(brief.cluster_peers || [], brief.outlet);
+      }
+      updateSubmitState();
+    }
+
+    function updateSubmitState() {
+      const needsCluster = Boolean(brief?.outlet?.shared_cluster_id && (brief?.cluster_peers?.length || 0) >= 2);
+      const disabled = !selectedOutlet || (needsCluster && clusterChoice !== selectedOutlet);
+      $('#submit-visit').disabled = disabled;
+    }
+
+    $('#visit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!brief || !selectedOutlet) return;
+
+      const msg = $('#form-message');
+      msg.classList.add('hidden');
+      const btn = $('#submit-visit');
+      const needsCluster = Boolean(brief.outlet.shared_cluster_id && (brief.cluster_peers?.length || 0) >= 2);
+      const completed = [...document.querySelectorAll('.check-item:checked')].map((el) => el.value);
+
+      const payload = {
+        bdm_code: $('#bdm-select').value,
+        outlet_code: selectedOutlet,
+        purpose: $('#visit-purpose').value,
+        duration_mins: Number($('#visit-duration').value),
+        outcome: $('#visit-outcome').value,
+        remarks: $('#visit-remarks').value.trim(),
+        checklist_completed: completed,
+        cluster_confirmed: needsCluster ? clusterChoice === selectedOutlet : false,
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      try {
+        const res = await apiFetch('/api/visits', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not save visit.');
+
+        const flags = Array.isArray(data.anomaly_flags) ? data.anomaly_flags : [];
+        if (data.is_flagged && flags.length) {
+          msg.className = 'rounded-xl border border-[#eed497] bg-[#fff5df] px-4 py-3 text-sm font-semibold text-[#815d16]';
+          msg.textContent = `Visit saved (${data.visit_id} at ${data.check_in}) · flagged: ${flags.join(', ')}`;
+        } else {
+          msg.className = 'rounded-xl border border-[#cde0aa] bg-[#eff7e4] px-4 py-3 text-sm font-semibold text-[#3c6925]';
+          msg.textContent = `Visit saved · ${data.visit_id} at ${data.check_in}`;
+        }
+        msg.classList.remove('hidden');
+
+        $('#visit-remarks').value = '';
+        document.querySelectorAll('.check-item').forEach((el) => { el.checked = false; });
+        updateProgress();
+
+        await loadBeat();
+        brief = await api(`/api/outlets/${encodeURIComponent(selectedOutlet)}`);
+        renderBrief();
+      } catch (err) {
+        msg.className = 'rounded-xl border border-[#efd0c8] bg-[#fff3ef] px-4 py-3 text-sm font-semibold text-[#994630]';
+        msg.textContent = err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        btn.innerHTML = 'Save visit <span aria-hidden="true">→</span>';
+        updateSubmitState();
+      }
+    });
+
+    function metricCard(label, value, sub, icon, tone) {
+      const tones = {
+        dark: 'bg-[#e7eeea] text-[#284b39]',
+        green: 'bg-[#e8f2da] text-[#4c7629]',
+        amber: 'bg-[#fff0d4] text-[#9b6c18]',
+        coral: 'bg-[#f4e6e2] text-[#8f5244]',
+      };
+      return `
+        <div class="rounded-[22px] border border-[#e4e8de] bg-white p-5 soft-shadow">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-[#6f7c72]">${esc(label)}</p>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-xs font-extrabold ${tones[tone] || tones.dark}">${esc(icon)}</span>
+          </div>
+          <p class="display mt-3 text-2xl font-extrabold tracking-tight text-[#183c2c]">${esc(value)}</p>
+          <p class="mt-1 text-[11px] font-medium text-[#828d85]">${esc(sub)}</p>
+        </div>
+      `;
+    }
+
+    async function loadManager() {
+      const flag = $('#flag-filter')?.value || '';
+      const anomUrl = `/api/manager/anomalies?limit=30${flag ? '&flag=' + encodeURIComponent(flag) : ''}`;
+      try {
+        const [overview, anomalies] = await Promise.all([
+          api('/api/manager/overview'),
+          api(anomUrl),
+        ]);
+        $('#manager-error').classList.add('hidden');
+        renderManager(overview, anomalies);
+      } catch (err) {
+        $('#manager-error').textContent = `Could not load manager data: ${err.message}`;
+        $('#manager-error').classList.remove('hidden');
+      }
+    }
+
+    function renderManager(data, anomalies) {
+      const statusRows = data.outlets_by_status || [];
+      const totalOutlets = statusRows.reduce((s, r) => s + (Number(r.count) || 0), 0);
+      const quietValue = statusRows
+        .filter((r) => r.status_flag === 'Quiet')
+        .reduce((s, r) => s + (Number(r.value_6m) || 0), 0);
+
+      const vis = data.visits_summary || {};
+      const totalVisits = Number(vis.total_visits) || 0;
+      const flaggedVisits = Number(vis.flagged_visits) || 0;
+      const appVisits = Number(vis.app_visits) || 0;
+      const flaggedPct = totalVisits ? Math.round((flaggedVisits / totalVisits) * 100) : 0;
+
+      $('#manager-metrics').innerHTML = [
+        metricCard('Managed outlets', totalOutlets.toLocaleString('en-IN'), `Across ${(data.bdm_trust_stats || []).length.toLocaleString('en-IN')} BDM territories`, '◉', 'dark'),
+        metricCard('Logged visits', totalVisits.toLocaleString('en-IN'), `${appVisits.toLocaleString('en-IN')} captured in FieldBeat`, '↗', 'green'),
+        metricCard('Flagged visits', flaggedVisits.toLocaleString('en-IN'), `${flaggedPct}% of all logged visits`, '!', 'amber'),
+        metricCard('Quiet outlet value', shortMoney(quietValue), 'Past 6-month billing at risk', '₹', 'coral'),
+      ].join('');
+
+      const barColors = {
+        Active: '#8cc443',
+        Quiet: '#e0a635',
+        'Never Billed': '#c48375',
+      };
+
+      $('#status-bars').innerHTML = statusRows.length ? statusRows.map((row) => {
+        const count = Number(row.count) || 0;
+        const pct = totalOutlets ? Math.round((count / totalOutlets) * 100) : 0;
+        const color = barColors[row.status_flag] || '#8f9991';
+        return `
+          <div>
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 text-sm font-bold text-[#183c2c]">
+                <span class="h-2.5 w-2.5 rounded-full" style="background:${color}"></span>
+                ${esc(row.status_flag)}
+              </span>
+              <span class="text-xs font-bold text-[#4f5d53]">
+                ${count.toLocaleString('en-IN')} <span class="font-medium text-[#8a948c]">· ${pct}%</span>
+              </span>
+            </div>
+            <div class="h-2.5 overflow-hidden rounded-full bg-[#eef1ea]">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%;background:${color}"></div>
+            </div>
+            <p class="mt-1.5 text-[11px] font-medium text-[#7f8a82]">${esc(shortMoney(row.value_6m))} 6-month value</p>
+          </div>
+        `;
+      }).join('') : '<p class="text-sm text-[#7f8a82]">No outlet status data available.</p>';
+
+      const trust = data.bdm_trust_stats || [];
+      $('#bdm-trust').innerHTML = trust.length ? trust.map((b) => {
+        const initials = String(b.name || b.bdm_code)
+          .split(/\s+/)
+          .map((w) => w[0] || '')
+          .slice(0, 2)
+          .join('')
+          .toUpperCase();
+        const fCount = Number(b.flagged_visits) || 0;
+        return `
+          <div class="flex items-center gap-3 py-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e9f0e4] text-xs font-extrabold text-[#2b5239]">${esc(initials)}</span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-bold text-[#183c2c]">${esc(b.name)}</p>
+              <p class="truncate text-[11px] text-[#7d887f]">${esc(b.territory)} · ${Number(b.total_visits) || 0} visits</p>
+            </div>
+            <span class="shrink-0 rounded-lg px-2.5 py-1 text-xs font-extrabold ${fCount ? 'bg-[#fff0d4] text-[#8f6012]' : 'bg-[#e7f3dc] text-[#3d6b24]'}">
+              ${fCount} flagged
+            </span>
+          </div>
+        `;
+      }).join('') : '<p class="py-4 text-sm text-[#7f8a82]">No BDM trust stats available.</p>';
+
+      const quietList = (data.top_quiet_recovery || []).slice(0, 10);
+      $('#quiet-table').innerHTML = quietList.length ? quietList.map((q) => `
+        <div class="flex items-center gap-3 py-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#fff2d7] text-[10px] font-extrabold text-[#936518]">${esc(String(q.assigned_bdm_code || '—').slice(-2))}</span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold text-[#183c2c]">${esc(q.outlet_name)}</p>
+            <p class="truncate text-[11px] text-[#7d887f]">${esc(q.town)} · ${esc(q.outlet_code)} · last billed ${esc(q.last_billed_month || '—')}</p>
+          </div>
+          <span class="shrink-0 text-xs font-extrabold text-[#183c2c]">${esc(shortMoney(q.total_value_6m))}</span>
+        </div>
+      `).join('') : '<p class="py-4 text-sm text-[#7f8a82]">No quiet outlets found.</p>';
+
+      const followUps = data.follow_ups || [];
+      $('#follow-up-list').innerHTML = followUps.length ? followUps.slice(0, 25).map((item) => `
+        <div class="rounded-2xl border border-[#edf0e9] bg-[#fbfcfa] p-3.5">
+          <div class="flex items-start justify-between gap-3"><p class="min-w-0 truncate text-sm font-bold text-[#183c2c]">${esc(item.outlet_name || item.outlet_code || 'Outlet')}</p><span class="shrink-0 text-[10px] font-semibold text-[#89938b]">${esc(item.visit_date || '')}</span></div>
+          <p class="mt-1 truncate text-[11px] text-[#69756b]">${esc(item.bdm_name || item.bdm_code || '')} · ${esc(item.town || '')} · ${esc(item.outlet_code || '')}</p>
+          <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-[#566359]">${esc(item.remarks || item.purpose || 'Follow-up recorded')}</p>
+        </div>
+      `).join('') : '<p class="text-sm text-[#7f8a82]">No follow-ups recorded.</p>';
+
+      renderAnomalies(anomalies);
+    }
+
+    function renderAnomalies(rows) {
+      if (!rows || !rows.length) {
+        $('#anomaly-list').innerHTML = '<div class="px-5 py-10 text-center text-sm text-[#7f8a82]">No flagged visits match this filter.</div>';
+        return;
+      }
+
+      $('#anomaly-list').innerHTML = rows.map((r) => {
+        const flags = String(r.anomaly_flags || '').split(',').map((s) => s.trim()).filter(Boolean);
+        return `
+          <div class="px-5 py-4 sm:px-6">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-bold text-[#183c2c]">
+                  ${esc(r.outlet_name || r.outlet_code)}
+                  <span class="font-medium text-[#8a948c]">· ${esc(r.outlet_code)}</span>
+                </p>
+                <p class="mt-0.5 truncate text-xs text-[#6f7b72]">
+                  ${esc(r.bdm_name || r.bdm_code)} · ${esc(r.town || '')} · ${esc(r.visit_date || '')} ${esc(r.check_in || '')}
+                </p>
+              </div>
+              <span class="shrink-0 rounded-md bg-[#f3f5f0] px-2 py-0.5 text-[11px] font-bold text-[#5e6a61]">
+                ${r.duration_mins != null ? esc(r.duration_mins) + ' min' : '—'}
+              </span>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${flags.map((f) => `
+                <span class="rounded-full bg-[#fff0d4] px-2.5 py-0.5 text-[10px] font-bold text-[#8f6012]">${esc(formatFlagLabel(f))}</span>
+              `).join('')}
+            </div>
+            <p class="mt-2 text-[11px] text-[#8a948c]">${esc(r.purpose || 'No purpose')} · ${esc(r.source || 'historical')}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('#flag-filter').addEventListener('change', async (e) => {
+      const flag = e.target.value;
+      try {
+        const rows = await api(`/api/manager/anomalies?limit=30${flag ? '&flag=' + encodeURIComponent(flag) : ''}`);
+        renderAnomalies(rows);
+      } catch (err) {
+        $('#anomaly-list').innerHTML = `<div class="p-6 text-sm text-[#994630]">${esc(err.message)}</div>`;
+      }
+    });
+
+    authenticate();
+  </script>
+</body>
+</html>
